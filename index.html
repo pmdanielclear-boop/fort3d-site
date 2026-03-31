@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="FORT 3D PRINT — Impressão 3D profissional em Pinhais/PR. Peças personalizadas, protótipos, miniaturas e muito mais. Frete grátis para Pinhais!">
+<meta name="keywords" content="impressão 3D, Pinhais, Curitiba, peças 3D, prototipagem, miniaturas, personalizado">
+<title>FORT 3D PRINT — Impressão 3D Profissional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700;800;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #07070d;
+  --bg2: #0e0e18;
+  --bg3: #13131f;
+  --accent: #FF6B1A;
+  --accent2: #ff8c4a;
+  --metal: #8a8a9a;
+  --light: #e8e8f0;
+  --white: #ffffff;
+  --border: rgba(255,107,26,0.15);
+  --border2: rgba(255,255,255,0.06);
+  --radius: 12px;
+  --font-display: 'Exo 2', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--light); font-family: var(--font-body); overflow-x: hidden; }
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; }
+button { cursor: pointer; font-family: var(--font-body); }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(7,7,13,0.85); backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border2);
+  padding: 0 5%;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 64px;
+}
+.nav-logo {
+  font-family: var(--font-display); font-weight: 900; font-size: 20px;
+  letter-spacing: 2px; color: var(--white);
+}
+.nav-logo span { color: var(--accent); }
+.nav-links { display: flex; gap: 28px; align-items: center; }
+.nav-links a { font-size: 13px; color: var(--metal); letter-spacing: 0.5px; transition: color 0.2s; }
+.nav-links a:hover { color: var(--white); }
+.nav-actions { display: flex; gap: 12px; align-items: center; }
+.btn-cart {
+  position: relative; background: var(--bg3); border: 1px solid var(--border2);
+  color: var(--light); padding: 8px 16px; border-radius: 8px; font-size: 13px;
+  transition: all 0.2s; display: flex; align-items: center; gap: 6px;
+}
+.btn-cart:hover { border-color: var(--accent); color: var(--accent); }
+.cart-count {
+  position: absolute; top: -6px; right: -6px;
+  background: var(--accent); color: #fff; font-size: 10px; font-weight: 700;
+  width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  display: none;
+}
+.btn-nav-cta {
+  background: var(--accent); color: #fff; border: none;
+  padding: 8px 20px; border-radius: 8px; font-size: 13px; font-weight: 600;
+  transition: all 0.2s; letter-spacing: 0.3px;
+}
+.btn-nav-cta:hover { background: var(--accent2); transform: translateY(-1px); }
+.nav-hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; padding: 4px; }
+.nav-hamburger span { display: block; width: 22px; height: 2px; background: var(--light); border-radius: 2px; transition: all 0.3s; }
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh; display: flex; align-items: center;
+  position: relative; overflow: hidden; padding: 100px 5% 60px;
+}
+.hero-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background: radial-gradient(ellipse at 60% 50%, rgba(255,107,26,0.08) 0%, transparent 65%),
+              radial-gradient(ellipse at 20% 80%, rgba(255,107,26,0.05) 0%, transparent 50%);
+}
+.hero-grid {
+  position: absolute; inset: 0; z-index: 0; opacity: 0.04;
+  background-image: linear-gradient(var(--accent) 1px, transparent 1px),
+                    linear-gradient(90deg, var(--accent) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.hero-content { position: relative; z-index: 1; max-width: 640px; }
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,107,26,0.1); border: 1px solid rgba(255,107,26,0.3);
+  padding: 6px 14px; border-radius: 100px; font-size: 12px;
+  color: var(--accent); letter-spacing: 1px; text-transform: uppercase; font-weight: 600;
+  margin-bottom: 24px;
+}
+.hero-tag::before { content: ''; width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.3)} }
+h1 {
+  font-family: var(--font-display); font-size: clamp(40px, 7vw, 76px);
+  font-weight: 900; line-height: 1.0; letter-spacing: -1px;
+  color: var(--white); margin-bottom: 20px;
+}
+h1 span { color: var(--accent); }
+.hero-sub {
+  font-size: 17px; color: var(--metal); line-height: 1.7;
+  max-width: 500px; margin-bottom: 36px;
+}
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--accent); color: #fff; border: none;
+  padding: 14px 28px; border-radius: 10px; font-size: 15px; font-weight: 600;
+  letter-spacing: 0.3px; transition: all 0.25s; display: flex; align-items: center; gap: 8px;
+}
+.btn-primary:hover { background: var(--accent2); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,107,26,0.3); }
+.btn-outline {
+  background: transparent; color: var(--light); border: 1px solid rgba(255,255,255,0.15);
+  padding: 14px 28px; border-radius: 10px; font-size: 15px; font-weight: 500;
+  transition: all 0.25s;
+}
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+.hero-stats {
+  display: flex; gap: 36px; margin-top: 52px; padding-top: 36px;
+  border-top: 1px solid var(--border2);
+}
+.hero-stat-val { font-family: var(--font-display); font-size: 28px; font-weight: 800; color: var(--white); }
+.hero-stat-val span { color: var(--accent); }
+.hero-stat-label { font-size: 12px; color: var(--metal); margin-top: 2px; }
+.hero-visual {
+  position: absolute; right: 5%; top: 50%; transform: translateY(-50%);
+  z-index: 1; width: min(420px, 45vw);
+}
+.hero-cube-wrap {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  width: 100%; aspect-ratio: 1;
+}
+.hero-ring {
+  position: absolute; border-radius: 50%; border: 1px solid rgba(255,107,26,0.15);
+  animation: spin linear infinite;
+}
+.hero-ring:nth-child(1) { width: 90%; height: 90%; animation-duration: 20s; }
+.hero-ring:nth-child(2) { width: 70%; height: 70%; animation-duration: 15s; animation-direction: reverse; border-color: rgba(255,107,26,0.25); }
+.hero-ring:nth-child(3) { width: 50%; height: 50%; animation-duration: 10s; border-color: rgba(255,107,26,0.35); }
+@keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+.hero-center {
+  width: 100px; height: 100px; background: var(--accent);
+  border-radius: 20px; position: relative; z-index: 2;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 40px; box-shadow: 0 0 60px rgba(255,107,26,0.4);
+  animation: float 4s ease-in-out infinite;
+}
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+
+/* ── SEÇÕES GERAIS ── */
+section { padding: 80px 5%; }
+.section-tag {
+  font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--accent); font-weight: 700; margin-bottom: 10px;
+}
+.section-title {
+  font-family: var(--font-display); font-size: clamp(28px, 4vw, 42px);
+  font-weight: 800; color: var(--white); line-height: 1.15; margin-bottom: 14px;
+}
+.section-sub { font-size: 16px; color: var(--metal); max-width: 520px; line-height: 1.7; }
+.section-header { margin-bottom: 48px; }
+
+/* ── VANTAGENS ── */
+#vantagens { background: var(--bg2); }
+.vantagens-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+.vantagem-card {
+  background: var(--bg3); border: 1px solid var(--border2);
+  border-radius: var(--radius); padding: 28px 24px;
+  transition: all 0.3s; position: relative; overflow: hidden;
+}
+.vantagem-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: var(--accent); transform: scaleX(0); transform-origin: left;
+  transition: transform 0.3s;
+}
+.vantagem-card:hover { border-color: var(--border); transform: translateY(-4px); }
+.vantagem-card:hover::before { transform: scaleX(1); }
+.vantagem-icon { font-size: 32px; margin-bottom: 16px; }
+.vantagem-title { font-family: var(--font-display); font-size: 16px; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+.vantagem-desc { font-size: 13px; color: var(--metal); line-height: 1.6; }
+
+/* ── CATÁLOGO ── */
+#catalogo { background: var(--bg); }
+.catalogo-filter { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 32px; }
+.filter-btn {
+  padding: 7px 16px; border-radius: 100px; font-size: 12px; font-weight: 600;
+  border: 1px solid var(--border2); background: transparent; color: var(--metal);
+  letter-spacing: 0.3px; transition: all 0.2s;
+}
+.filter-btn.active, .filter-btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.produtos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
+.produto-card {
+  background: var(--bg3); border: 1px solid var(--border2);
+  border-radius: var(--radius); overflow: hidden; transition: all 0.3s; cursor: pointer;
+}
+.produto-card:hover { border-color: var(--border); transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.4); }
+.produto-img {
+  height: 180px; background: var(--bg2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 56px; position: relative; overflow: hidden;
+}
+.produto-img::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to bottom, transparent 60%, rgba(7,7,13,0.6));
+}
+.produto-badge {
+  position: absolute; top: 10px; right: 10px; z-index: 1;
+  background: var(--accent); color: #fff; font-size: 10px; font-weight: 700;
+  padding: 3px 8px; border-radius: 4px; letter-spacing: 0.5px;
+}
+.produto-body { padding: 16px; }
+.produto-cat { font-size: 10px; color: var(--accent); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; }
+.produto-nome { font-family: var(--font-display); font-size: 15px; font-weight: 700; color: var(--white); margin-bottom: 6px; }
+.produto-desc { font-size: 12px; color: var(--metal); line-height: 1.5; margin-bottom: 14px; }
+.produto-footer { display: flex; align-items: center; justify-content: space-between; }
+.produto-preco { font-family: var(--font-display); font-size: 20px; font-weight: 800; color: var(--white); }
+.produto-preco small { font-size: 11px; color: var(--metal); font-weight: 400; }
+.btn-add-cart {
+  background: var(--accent); color: #fff; border: none;
+  width: 36px; height: 36px; border-radius: 8px; font-size: 18px;
+  transition: all 0.2s; display: flex; align-items: center; justify-content: center;
+}
+.btn-add-cart:hover { background: var(--accent2); transform: scale(1.1); }
+
+/* ── SIMULADOR ── */
+#simulador { background: var(--bg2); }
+.simulador-wrap {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start;
+}
+.sim-form { background: var(--bg3); border: 1px solid var(--border2); border-radius: var(--radius); padding: 32px; }
+.form-group { margin-bottom: 20px; }
+.form-label { font-size: 12px; font-weight: 600; color: var(--metal); letter-spacing: 0.5px; text-transform: uppercase; display: block; margin-bottom: 8px; }
+.form-control {
+  width: 100%; background: var(--bg2); border: 1px solid var(--border2);
+  border-radius: 8px; padding: 11px 14px; font-size: 14px; color: var(--light);
+  font-family: var(--font-body); transition: border-color 0.2s;
+}
+.form-control:focus { outline: none; border-color: var(--accent); }
+.form-control option { background: var(--bg2); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+.sim-resultado {
+  background: var(--bg3); border: 1px solid var(--border2);
+  border-radius: var(--radius); padding: 32px; position: sticky; top: 80px;
+}
+.resultado-title { font-family: var(--font-display); font-size: 14px; font-weight: 700; color: var(--metal); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 24px; }
+.resultado-linha { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border2); font-size: 14px; }
+.resultado-linha:last-of-type { border-bottom: none; }
+.resultado-linha span:first-child { color: var(--metal); }
+.resultado-linha span:last-child { color: var(--white); font-weight: 600; }
+.resultado-total {
+  margin-top: 20px; padding: 16px; background: rgba(255,107,26,0.08);
+  border: 1px solid rgba(255,107,26,0.2); border-radius: 8px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.resultado-total-label { font-size: 13px; color: var(--metal); }
+.resultado-total-val { font-family: var(--font-display); font-size: 28px; font-weight: 900; color: var(--accent); }
+.upload-area {
+  border: 2px dashed var(--border2); border-radius: 8px;
+  padding: 24px; text-align: center; cursor: pointer; transition: all 0.2s;
+}
+.upload-area:hover, .upload-area.drag { border-color: var(--accent); background: rgba(255,107,26,0.05); }
+.upload-area p { font-size: 13px; color: var(--metal); margin-top: 8px; }
+.upload-area strong { color: var(--accent); }
+#upload-input { display: none; }
+
+/* ── COMO FUNCIONA ── */
+#como-funciona { background: var(--bg); }
+.steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0; position: relative; }
+.steps-grid::before {
+  content: ''; position: absolute; top: 28px; left: 0; right: 0; height: 1px;
+  background: linear-gradient(to right, transparent, var(--accent), transparent);
+}
+.step { text-align: center; padding: 0 20px; position: relative; }
+.step-num {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  font-family: var(--font-display); font-size: 20px; font-weight: 900;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 20px; position: relative; z-index: 1;
+  box-shadow: 0 0 24px rgba(255,107,26,0.3);
+}
+.step-title { font-family: var(--font-display); font-size: 15px; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+.step-desc { font-size: 13px; color: var(--metal); line-height: 1.6; }
+
+/* ── GALERIA ── */
+#galeria { background: var(--bg2); }
+.galeria-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 180px);
+  gap: 12px;
+}
+.galeria-item {
+  background: var(--bg3); border-radius: var(--radius);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 48px; overflow: hidden; position: relative;
+  transition: transform 0.3s; cursor: pointer; border: 1px solid var(--border2);
+}
+.galeria-item:hover { transform: scale(1.02); border-color: var(--border); }
+.galeria-item:nth-child(1) { grid-row: span 2; font-size: 72px; }
+.galeria-item::after {
+  content: attr(data-label); position: absolute; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(transparent, rgba(0,0,0,0.8));
+  color: #fff; font-size: 12px; font-weight: 600; padding: 20px 14px 12px;
+  font-family: var(--font-display); letter-spacing: 0.5px; opacity: 0; transition: opacity 0.3s;
+}
+.galeria-item:hover::after { opacity: 1; }
+
+/* ── AVALIAÇÕES ── */
+#avaliacoes { background: var(--bg); }
+.aval-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.aval-card {
+  background: var(--bg3); border: 1px solid var(--border2);
+  border-radius: var(--radius); padding: 24px; transition: all 0.3s;
+}
+.aval-card:hover { border-color: var(--border); }
+.aval-stars { color: var(--accent); font-size: 14px; margin-bottom: 12px; letter-spacing: 2px; }
+.aval-texto { font-size: 14px; color: var(--light); line-height: 1.7; margin-bottom: 16px; font-style: italic; }
+.aval-autor { display: flex; align-items: center; gap: 10px; }
+.aval-avatar {
+  width: 36px; height: 36px; border-radius: 50%; background: var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-weight: 800; font-size: 13px; color: #fff;
+}
+.aval-nome { font-size: 13px; font-weight: 600; color: var(--white); }
+.aval-local { font-size: 11px; color: var(--metal); }
+
+/* ── FRETE ── */
+#frete-section { background: var(--bg2); padding: 60px 5%; }
+.frete-wrap { max-width: 600px; margin: 0 auto; text-align: center; }
+.frete-input-row { display: flex; gap: 10px; margin-top: 24px; }
+.frete-input-row input { flex: 1; }
+.frete-resultado {
+  margin-top: 16px; padding: 14px 20px; border-radius: 8px; font-size: 14px;
+  display: none;
+}
+.frete-ok { background: rgba(29,158,117,0.1); border: 1px solid rgba(29,158,117,0.3); color: #5DCAA5; }
+.frete-normal { background: rgba(255,107,26,0.08); border: 1px solid rgba(255,107,26,0.2); color: var(--accent2); }
+
+/* ── CONTATO ── */
+#contato { background: var(--bg); }
+.contato-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.contato-info h3 { font-family: var(--font-display); font-size: 24px; font-weight: 800; color: var(--white); margin-bottom: 12px; }
+.contato-info p { font-size: 15px; color: var(--metal); line-height: 1.7; margin-bottom: 28px; }
+.contato-item { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 20px; }
+.contato-icon {
+  width: 40px; height: 40px; border-radius: 10px;
+  background: rgba(255,107,26,0.1); border: 1px solid rgba(255,107,26,0.2);
+  display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;
+}
+.contato-item-title { font-size: 13px; font-weight: 600; color: var(--white); margin-bottom: 2px; }
+.contato-item-val { font-size: 13px; color: var(--metal); }
+.contato-form { background: var(--bg3); border: 1px solid var(--border2); border-radius: var(--radius); padding: 32px; }
+.cupom-row { display: flex; gap: 8px; }
+.cupom-row input { flex: 1; }
+.cupom-feedback { font-size: 12px; margin-top: 6px; }
+.cupom-ok { color: #5DCAA5; }
+.cupom-err { color: #f09595; }
+.btn-wpp {
+  width: 100%; background: #25D366; color: #fff; border: none;
+  padding: 14px; border-radius: 10px; font-size: 15px; font-weight: 700;
+  transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px;
+  letter-spacing: 0.3px;
+}
+.btn-wpp:hover { background: #20b558; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(37,211,102,0.25); }
+
+/* ── CARRINHO MODAL ── */
+.cart-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 200;
+  display: none; align-items: flex-start; justify-content: flex-end;
+}
+.cart-overlay.open { display: flex; }
+.cart-panel {
+  width: min(420px, 100vw); height: 100vh; background: var(--bg2);
+  border-left: 1px solid var(--border2); display: flex; flex-direction: column;
+  animation: slideIn 0.3s ease;
+}
+@keyframes slideIn { from{transform:translateX(100%)} to{transform:translateX(0)} }
+.cart-header { padding: 20px 24px; border-bottom: 1px solid var(--border2); display: flex; align-items: center; justify-content: space-between; }
+.cart-header h3 { font-family: var(--font-display); font-size: 16px; font-weight: 800; color: var(--white); }
+.cart-close { background: none; border: none; color: var(--metal); font-size: 22px; line-height: 1; }
+.cart-items { flex: 1; overflow-y: auto; padding: 16px 24px; }
+.cart-item { display: flex; gap: 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--border2); }
+.cart-item-icon { width: 48px; height: 48px; background: var(--bg3); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+.cart-item-info { flex: 1; }
+.cart-item-nome { font-size: 14px; font-weight: 600; color: var(--white); margin-bottom: 2px; }
+.cart-item-preco { font-size: 13px; color: var(--accent); font-weight: 700; }
+.cart-item-qtd { display: flex; align-items: center; gap: 8px; }
+.qtd-btn { background: var(--bg3); border: 1px solid var(--border2); color: var(--light); width: 26px; height: 26px; border-radius: 6px; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+.qtd-btn:hover { border-color: var(--accent); color: var(--accent); }
+.qtd-val { font-size: 14px; font-weight: 600; color: var(--white); min-width: 20px; text-align: center; }
+.cart-remove { background: none; border: none; color: var(--metal); font-size: 16px; }
+.cart-remove:hover { color: #f09595; }
+.cart-footer { padding: 20px 24px; border-top: 1px solid var(--border2); }
+.cart-total { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.cart-total-label { font-size: 14px; color: var(--metal); }
+.cart-total-val { font-family: var(--font-display); font-size: 24px; font-weight: 900; color: var(--white); }
+.cart-empty { text-align: center; padding: 48px 0; color: var(--metal); font-size: 14px; }
+.cart-empty-icon { font-size: 48px; display: block; margin-bottom: 12px; }
+
+/* ── LOGIN MODAL ── */
+.login-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 300;
+  display: none; align-items: center; justify-content: center;
+}
+.login-overlay.open { display: flex; }
+.login-panel {
+  background: var(--bg2); border: 1px solid var(--border2); border-radius: 16px;
+  padding: 36px; width: min(420px, 92vw); animation: fadeUp 0.3s ease;
+}
+@keyframes fadeUp { from{transform:translateY(20px);opacity:0} to{transform:translateY(0);opacity:1} }
+.login-logo { font-family: var(--font-display); font-weight: 900; font-size: 20px; letter-spacing: 2px; margin-bottom: 24px; text-align: center; }
+.login-logo span { color: var(--accent); }
+.login-tabs { display: flex; background: var(--bg3); border-radius: 8px; padding: 4px; margin-bottom: 24px; }
+.login-tab { flex: 1; padding: 8px; border: none; background: transparent; color: var(--metal); font-size: 13px; font-weight: 600; border-radius: 6px; transition: all 0.2s; }
+.login-tab.active { background: var(--accent); color: #fff; }
+.login-close { position: absolute; top: 16px; right: 16px; background: none; border: none; color: var(--metal); font-size: 20px; }
+
+/* ── TOAST ── */
+.toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px);
+  background: var(--bg3); border: 1px solid var(--border2); color: var(--white);
+  padding: 12px 20px; border-radius: 100px; font-size: 13px; font-weight: 600;
+  z-index: 500; transition: transform 0.3s; white-space: nowrap;
+  display: flex; align-items: center; gap: 8px;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+.toast.success { border-color: rgba(29,158,117,0.4); }
+.toast.error { border-color: rgba(230,75,74,0.4); }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--bg2); border-top: 1px solid var(--border2);
+  padding: 48px 5% 24px;
+}
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+.footer-brand p { font-size: 13px; color: var(--metal); line-height: 1.7; margin-top: 10px; max-width: 260px; }
+.footer-col h4 { font-family: var(--font-display); font-size: 13px; font-weight: 700; color: var(--white); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 16px; }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-col ul li a { font-size: 13px; color: var(--metal); transition: color 0.2s; }
+.footer-col ul li a:hover { color: var(--accent); }
+.footer-social { display: flex; gap: 10px; margin-top: 16px; }
+.social-btn {
+  width: 36px; height: 36px; border-radius: 8px;
+  background: var(--bg3); border: 1px solid var(--border2);
+  display: flex; align-items: center; justify-content: center; font-size: 16px;
+  transition: all 0.2s;
+}
+.social-btn:hover { border-color: var(--accent); transform: translateY(-2px); }
+.footer-bottom {
+  border-top: 1px solid var(--border2); padding-top: 20px;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 12px; color: var(--metal);
+}
+
+/* ── WHATSAPP FLOAT ── */
+.wpp-float {
+  position: fixed; bottom: 24px; right: 24px; z-index: 90;
+  width: 54px; height: 54px; border-radius: 50%; background: #25D366;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px; box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+  transition: all 0.3s; border: none;
+}
+.wpp-float:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,0.5); }
+
+/* ── RESPONSIVO ── */
+@media (max-width: 900px) {
+  .hero-visual { display: none; }
+  .simulador-wrap { grid-template-columns: 1fr; }
+  .contato-wrap { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .galeria-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; }
+  .galeria-item:nth-child(1) { grid-row: span 1; }
+  .steps-grid::before { display: none; }
+}
+@media (max-width: 640px) {
+  nav { padding: 0 4%; }
+  .nav-links { display: none; }
+  .nav-hamburger { display: flex; }
+  .nav-mobile { display: none; flex-direction: column; position: fixed; top: 64px; left: 0; right: 0; background: var(--bg2); border-bottom: 1px solid var(--border2); padding: 20px 5%; gap: 16px; z-index: 99; }
+  .nav-mobile.open { display: flex; }
+  .nav-mobile a { font-size: 15px; color: var(--light); padding: 8px 0; border-bottom: 1px solid var(--border2); }
+  section { padding: 60px 4%; }
+  .hero-stats { gap: 20px; flex-wrap: wrap; }
+  .form-row { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+  .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+  h1 { font-size: 36px; }
+  .galeria-grid { grid-template-columns: 1fr; }
+}
+
+/* ANIMAÇÕES DE ENTRADA */
+.fade-up { opacity: 0; transform: translateY(24px); transition: all 0.6s ease; }
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">FORT<span>3D</span></div>
+  <div class="nav-links">
+    <a href="#catalogo">Catálogo</a>
+    <a href="#simulador">Orçamento</a>
+    <a href="#como-funciona">Como funciona</a>
+    <a href="#galeria">Galeria</a>
+    <a href="#contato">Contato</a>
+  </div>
+  <div class="nav-actions">
+    <button class="btn-cart" onclick="abrirCarrinho()">
+      🛒 Carrinho
+      <span class="cart-count" id="cart-count">0</span>
+    </button>
+    <button class="btn-nav-cta" onclick="abrirLogin()">Entrar</button>
+  </div>
+  <button class="nav-hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="nav-mobile" id="nav-mobile">
+  <a href="#catalogo" onclick="toggleMenu()">Catálogo</a>
+  <a href="#simulador" onclick="toggleMenu()">Orçamento</a>
+  <a href="#como-funciona" onclick="toggleMenu()">Como funciona</a>
+  <a href="#galeria" onclick="toggleMenu()">Galeria</a>
+  <a href="#contato" onclick="toggleMenu()">Contato</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Pinhais / PR — Frete grátis na cidade</div>
+    <h1>Impressão 3D<br>de <span>alta precisão</span></h1>
+    <p class="hero-sub">Peças personalizadas, protótipos, miniaturas e muito mais. Do arquivo à entrega, com qualidade garantida e agilidade real.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})">
+        Ver catálogo →
+      </button>
+      <button class="btn-outline" onclick="document.getElementById('simulador').scrollIntoView({behavior:'smooth'})">
+        Simular orçamento
+      </button>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-val">500<span>+</span></div>
+        <div class="hero-stat-label">Peças entregues</div>
+      </div>
+      <div>
+        <div class="hero-stat-val">48<span>h</span></div>
+        <div class="hero-stat-label">Prazo médio</div>
+      </div>
+      <div>
+        <div class="hero-stat-val">4.9<span>★</span></div>
+        <div class="hero-stat-label">Avaliação média</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-cube-wrap">
+      <div class="hero-ring"></div>
+      <div class="hero-ring"></div>
+      <div class="hero-ring"></div>
+      <div class="hero-center">🖨️</div>
+    </div>
+  </div>
+</section>
+
+<!-- VANTAGENS -->
+<section id="vantagens">
+  <div class="section-header fade-up">
+    <div class="section-tag">Por que a FORT 3D</div>
+    <div class="section-title">Qualidade que você<br>pode ver e tocar</div>
+  </div>
+  <div class="vantagens-grid">
+    <div class="vantagem-card fade-up">
+      <div class="vantagem-icon">🎯</div>
+      <div class="vantagem-title">Alta precisão</div>
+      <div class="vantagem-desc">Camadas de até 0,1mm para detalhes perfeitos em qualquer projeto.</div>
+    </div>
+    <div class="vantagem-card fade-up">
+      <div class="vantagem-icon">⚡</div>
+      <div class="vantagem-title">Entrega rápida</div>
+      <div class="vantagem-desc">Maioria dos pedidos prontos em 24–48h. Combinamos o prazo real antes.</div>
+    </div>
+    <div class="vantagem-card fade-up">
+      <div class="vantagem-icon">🚚</div>
+      <div class="vantagem-title">Frete grátis em Pinhais</div>
+      <div class="vantagem-desc">Pedidos para Pinhais/PR sem custo de entrega. Para todo Brasil pelo Correios.</div>
+    </div>
+    <div class="vantagem-card fade-up">
+      <div class="vantagem-icon">🔧</div>
+      <div class="vantagem-title">Personalização total</div>
+      <div class="vantagem-desc">Envie seu arquivo STL ou descreva o que precisa. A gente produz.</div>
+    </div>
+    <div class="vantagem-card fade-up">
+      <div class="vantagem-icon">💬</div>
+      <div class="vantagem-title">Atendimento humano</div>
+      <div class="vantagem-desc">WhatsApp direto com quem produz. Sem call center, sem robô.</div>
+    </div>
+    <div class="vantagem-card fade-up">
+      <div class="vantagem-icon">✅</div>
+      <div class="vantagem-title">Garantia de qualidade</div>
+      <div class="vantagem-desc">Peça com problema? A gente refaz. Simples assim.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CATÁLOGO -->
+<section id="catalogo">
+  <div class="section-header fade-up">
+    <div class="section-tag">Catálogo</div>
+    <div class="section-title">Produtos prontos<br>para envio</div>
+    <div class="section-sub">Peças populares prontas para comprar agora. Ou encomende algo personalizado.</div>
+  </div>
+  <div class="catalogo-filter">
+    <button class="filter-btn active" onclick="filtrar('todos',this)">Todos</button>
+    <button class="filter-btn" onclick="filtrar('suporte',this)">Suportes</button>
+    <button class="filter-btn" onclick="filtrar('organizador',this)">Organizadores</button>
+    <button class="filter-btn" onclick="filtrar('miniatura',this)">Miniaturas</button>
+    <button class="filter-btn" onclick="filtrar('peca',this)">Peças técnicas</button>
+    <button class="filter-btn" onclick="filtrar('decoracao',this)">Decoração</button>
+  </div>
+  <div class="produtos-grid" id="produtos-grid"></div>
+</section>
+
+<!-- SIMULADOR -->
+<section id="simulador">
+  <div class="section-header fade-up">
+    <div class="section-tag">Simulador</div>
+    <div class="section-title">Calcule seu orçamento<br>em segundos</div>
+    <div class="section-sub">Informe as características da sua peça e veja uma estimativa na hora.</div>
+  </div>
+  <div class="simulador-wrap">
+    <div class="sim-form fade-up">
+      <div class="form-group">
+        <label class="form-label">Material</label>
+        <select class="form-control" id="sim-material" onchange="calcular()">
+          <option value="pla" data-preco="0.08">PLA — Uso geral</option>
+          <option value="petg" data-preco="0.12">PETG — Resistente</option>
+          <option value="abs" data-preco="0.14">ABS — Alta temperatura</option>
+          <option value="tpu" data-preco="0.18">TPU — Flexível</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Dimensões (cm)</label>
+        <div class="form-row">
+          <input class="form-control" type="number" id="sim-x" placeholder="Larg." value="5" min="1" oninput="calcular()">
+          <input class="form-control" type="number" id="sim-y" placeholder="Alt." value="5" min="1" oninput="calcular()">
+          <input class="form-control" type="number" id="sim-z" placeholder="Prof." value="5" min="1" oninput="calcular()">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Preenchimento</label>
+        <select class="form-control" id="sim-infill" onchange="calcular()">
+          <option value="0.15">15% — Leve (decoração)</option>
+          <option value="0.25" selected>25% — Padrão</option>
+          <option value="0.50">50% — Resistente</option>
+          <option value="0.80">80% — Sólido</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Quantidade</label>
+        <input class="form-control" type="number" id="sim-qtd" value="1" min="1" oninput="calcular()">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Tem arquivo STL/OBJ? (opcional)</label>
+        <div class="upload-area" onclick="document.getElementById('upload-input').click()" id="upload-area">
+          <div style="font-size:32px">📎</div>
+          <p>Clique para enviar ou arraste aqui<br><strong>.STL / .OBJ / .3MF</strong></p>
+        </div>
+        <input type="file" id="upload-input" accept=".stl,.obj,.3mf" onchange="handleUpload(this)">
+      </div>
+    </div>
+    <div class="sim-resultado fade-up">
+      <div class="resultado-title">Estimativa de orçamento</div>
+      <div class="resultado-linha"><span>Material</span><span id="r-material">PLA</span></div>
+      <div class="resultado-linha"><span>Volume estimado</span><span id="r-volume">—</span></div>
+      <div class="resultado-linha"><span>Tempo estimado</span><span id="r-tempo">—</span></div>
+      <div class="resultado-linha"><span>Quantidade</span><span id="r-qtd">1 peça</span></div>
+      <div class="resultado-linha"><span>Frete (Pinhais)</span><span style="color:#5DCAA5">Grátis</span></div>
+      <div class="resultado-total">
+        <div>
+          <div class="resultado-total-label">Estimativa total</div>
+          <div style="font-size:11px;color:var(--metal);margin-top:2px;">Valor final confirmado no pedido</div>
+        </div>
+        <div class="resultado-total-val" id="r-total">R$ —</div>
+      </div>
+      <button class="btn-wpp" style="margin-top:20px" onclick="enviarOrcamentoWpp()">
+        <span>📱</span> Pedir orçamento via WhatsApp
+      </button>
+      <p style="font-size:11px;color:var(--metal);text-align:center;margin-top:10px;">Esta é uma estimativa. O valor exato será confirmado em até 1h.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section id="como-funciona">
+  <div class="section-header fade-up" style="text-align:center">
+    <div class="section-tag">Processo</div>
+    <div class="section-title">Do pedido à entrega</div>
+  </div>
+  <div class="steps-grid">
+    <div class="step fade-up">
+      <div class="step-num">1</div>
+      <div class="step-title">Faça o pedido</div>
+      <div class="step-desc">Escolha no catálogo, simule seu orçamento ou envie seu arquivo STL pelo WhatsApp.</div>
+    </div>
+    <div class="step fade-up">
+      <div class="step-num">2</div>
+      <div class="step-title">Confirmamos</div>
+      <div class="step-desc">Verificamos o arquivo, confirmamos prazo e valor. Tudo em até 1 hora útil.</div>
+    </div>
+    <div class="step fade-up">
+      <div class="step-num">3</div>
+      <div class="step-title">Produção</div>
+      <div class="step-desc">Sua peça entra na fila de impressão. Você recebe atualizações pelo WhatsApp.</div>
+    </div>
+    <div class="step fade-up">
+      <div class="step-num">4</div>
+      <div class="step-title">Entrega</div>
+      <div class="step-desc">Enviamos pelos Correios ou entregamos em mãos em Pinhais. Pinhais tem frete grátis!</div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIA -->
+<section id="galeria">
+  <div class="section-header fade-up">
+    <div class="section-tag">Galeria</div>
+    <div class="section-title">Trabalhos realizados</div>
+    <div class="section-sub">Uma amostra do que já saiu da nossa impressora.</div>
+  </div>
+  <div class="galeria-grid fade-up">
+    <div class="galeria-item" data-label="Suporte articulado personalizado" style="font-size:80px">🖨️</div>
+    <div class="galeria-item" data-label="Miniaturas colecionáveis">🧙</div>
+    <div class="galeria-item" data-label="Peças técnicas para drone">🚁</div>
+    <div class="galeria-item" data-label="Organizadores de mesa">🗂️</div>
+    <div class="galeria-item" data-label="Suporte para celular veicular">📱</div>
+  </div>
+</section>
+
+<!-- AVALIAÇÕES -->
+<section id="avaliacoes">
+  <div class="section-header fade-up" style="text-align:center;margin-bottom:40px">
+    <div class="section-tag">Avaliações</div>
+    <div class="section-title">O que nossos clientes dizem</div>
+  </div>
+  <div class="aval-grid">
+    <div class="aval-card fade-up">
+      <div class="aval-stars">★★★★★</div>
+      <div class="aval-texto">"Pedi um suporte personalizado para minha câmera e ficou perfeito. Prazo cumprido e embalagem caprichada. Super recomendo!"</div>
+      <div class="aval-autor">
+        <div class="aval-avatar">CM</div>
+        <div><div class="aval-nome">Carlos M.</div><div class="aval-local">Pinhais, PR</div></div>
+      </div>
+    </div>
+    <div class="aval-card fade-up">
+      <div class="aval-stars">★★★★★</div>
+      <div class="aval-texto">"Mandei o arquivo às 20h e no dia seguinte tinha a peça na minha mão. Qualidade impecável, material resistente. Já fiz 3 pedidos!"</div>
+      <div class="aval-autor">
+        <div class="aval-avatar">AF</div>
+        <div><div class="aval-nome">Ana F.</div><div class="aval-local">Curitiba, PR</div></div>
+      </div>
+    </div>
+    <div class="aval-card fade-up">
+      <div class="aval-stars">★★★★★</div>
+      <div class="aval-texto">"Precisava de conectores específicos em lote. O atendimento foi rápido, o preço justo e a qualidade surpreendeu. Voltarei com certeza."</div>
+      <div class="aval-autor">
+        <div class="aval-avatar">TP</div>
+        <div><div class="aval-nome">TechParts Loja</div><div class="aval-local">São José dos Pinhais, PR</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FRETE -->
+<section id="frete-section">
+  <div class="frete-wrap fade-up">
+    <div class="section-tag" style="text-align:center">Entrega</div>
+    <div class="section-title" style="text-align:center">Consulte o frete</div>
+    <p style="color:var(--metal);font-size:14px;margin-top:8px;text-align:center">Pinhais/PR tem frete grátis sempre. Para outras cidades, calcule abaixo.</p>
+    <div class="frete-input-row">
+      <input class="form-control" type="text" id="cep-input" placeholder="Digite seu CEP (ex: 83322-000)" maxlength="9" oninput="maskCEP(this)">
+      <button class="btn-primary" onclick="calcularFrete()" style="white-space:nowrap">Calcular</button>
+    </div>
+    <div class="frete-resultado" id="frete-resultado"></div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="contato-wrap">
+    <div class="contato-info fade-up">
+      <h3>Vamos conversar?</h3>
+      <p>Tire suas dúvidas, peça orçamento ou envie seu arquivo diretamente pelo WhatsApp. Respondemos rápido!</p>
+      <div class="contato-item">
+        <div class="contato-icon">📍</div>
+        <div>
+          <div class="contato-item-title">Localização</div>
+          <div class="contato-item-val">Pinhais, Paraná — Brasil</div>
+        </div>
+      </div>
+      <div class="contato-item">
+        <div class="contato-icon">📱</div>
+        <div>
+          <div class="contato-item-title">WhatsApp</div>
+          <div class="contato-item-val">(41) 99500-8102</div>
+        </div>
+      </div>
+      <div class="contato-item">
+        <div class="contato-icon">⏰</div>
+        <div>
+          <div class="contato-item-title">Atendimento</div>
+          <div class="contato-item-val">Seg–Sex: 8h–20h · Sáb: 9h–16h</div>
+        </div>
+      </div>
+      <div class="contato-item">
+        <div class="contato-icon">🚚</div>
+        <div>
+          <div class="contato-item-title">Frete grátis</div>
+          <div class="contato-item-val">Para toda Pinhais/PR</div>
+        </div>
+      </div>
+    </div>
+    <div class="contato-form fade-up">
+      <div class="form-group">
+        <label class="form-label">Seu nome</label>
+        <input class="form-control" type="text" id="c-nome" placeholder="Como posso te chamar?">
+      </div>
+      <div class="form-group">
+        <label class="form-label">O que precisa?</label>
+        <select class="form-control" id="c-assunto">
+          <option>Quero fazer um pedido</option>
+          <option>Enviar arquivo para orçamento</option>
+          <option>Dúvida sobre material</option>
+          <option>Prazo de entrega</option>
+          <option>Outro assunto</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Mensagem</label>
+        <textarea class="form-control" id="c-msg" rows="4" placeholder="Descreva o que você precisa..."></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Cupom de desconto (opcional)</label>
+        <div class="cupom-row">
+          <input class="form-control" type="text" id="c-cupom" placeholder="Ex: FORT10" style="text-transform:uppercase">
+          <button class="btn-primary" onclick="aplicarCupom()">Aplicar</button>
+        </div>
+        <div class="cupom-feedback" id="cupom-feedback"></div>
+      </div>
+      <button class="btn-wpp" onclick="enviarContato()">
+        <span>💬</span> Enviar pelo WhatsApp
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo">FORT<span style="color:var(--accent)">3D</span></div>
+      <p>Impressão 3D profissional em Pinhais/PR. Peças personalizadas, protótipos e muito mais com qualidade garantida.</p>
+      <div class="footer-social">
+        <a class="social-btn" href="https://wa.me/5541995008102" target="_blank">💬</a>
+        <a class="social-btn" href="#" target="_blank">📷</a>
+        <a class="social-btn" href="#" target="_blank">👍</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navegação</h4>
+      <ul>
+        <li><a href="#catalogo">Catálogo</a></li>
+        <li><a href="#simulador">Orçamento</a></li>
+        <li><a href="#como-funciona">Como funciona</a></li>
+        <li><a href="#galeria">Galeria</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Materiais</h4>
+      <ul>
+        <li><a href="#simulador">PLA</a></li>
+        <li><a href="#simulador">PETG</a></li>
+        <li><a href="#simulador">ABS</a></li>
+        <li><a href="#simulador">TPU Flexível</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contato</h4>
+      <ul>
+        <li><a href="https://wa.me/5541995008102" target="_blank">(41) 99500-8102</a></li>
+        <li><a href="#contato">Fale conosco</a></li>
+        <li><a href="#frete-section">Calcular frete</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 FORT 3D PRINT — Todos os direitos reservados</span>
+    <span>Pinhais, Paraná — Brasil 🇧🇷</span>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a class="wpp-float" href="https://wa.me/5541995008102?text=Olá! Vim pelo site da FORT 3D PRINT." target="_blank">💬</a>
+
+<!-- CARRINHO MODAL -->
+<div class="cart-overlay" id="cart-overlay" onclick="fecharCarrinho(event)">
+  <div class="cart-panel">
+    <div class="cart-header">
+      <h3>🛒 Carrinho</h3>
+      <button class="cart-close" onclick="fecharCarrinho()">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-footer" id="cart-footer"></div>
+  </div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="login-overlay" id="login-overlay" onclick="fecharLogin(event)">
+  <div class="login-panel" style="position:relative">
+    <button class="login-close" onclick="fecharLogin()">✕</button>
+    <div class="login-logo">FORT<span>3D</span></div>
+    <div class="login-tabs">
+      <button class="login-tab active" onclick="switchTab('login',this)">Entrar</button>
+      <button class="login-tab" onclick="switchTab('cadastro',this)">Cadastrar</button>
+    </div>
+    <div id="login-form">
+      <div class="form-group">
+        <label class="form-label">Telefone (WhatsApp)</label>
+        <input class="form-control" type="tel" id="l-tel" placeholder="(41) 99999-9999">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Nome</label>
+        <input class="form-control" type="text" id="l-nome" placeholder="Seu nome">
+      </div>
+      <button class="btn-primary" style="width:100%;justify-content:center;margin-top:4px" onclick="fazerLogin()">
+        Entrar via WhatsApp →
+      </button>
+      <p style="font-size:11px;color:var(--metal);text-align:center;margin-top:12px">Você receberá confirmação pelo WhatsApp</p>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+const WPP = '5541995008102';
+const CUPONS = { 'FORT10': 10, 'PROMO20': 20, 'FRETE': 0 };
+let carrinho = JSON.parse(localStorage.getItem('fort3d_cart') || '[]');
+let cupomAtivo = null;
+let uploadFile = null;
+
+const PRODUTOS = [
+  { id:1, nome:'Suporte para celular veicular', cat:'suporte', preco:15, emoji:'📱', desc:'Encaixe universal para saída de ar. PLA resistente.', badge:'Mais vendido' },
+  { id:2, nome:'Suporte para fone de ouvido', cat:'suporte', preco:22, emoji:'🎧', desc:'Gancho de parede para headset ou fone. Várias cores.' },
+  { id:3, nome:'Organizador de cabos', cat:'organizador', preco:18, emoji:'🔌', desc:'Mantém seus cabos organizados na mesa ou parede.' },
+  { id:4, nome:'Caixa organizadora modular', cat:'organizador', preco:35, emoji:'📦', desc:'Compartimentos para gaveta ou bancada. Empilhável.' },
+  { id:5, nome:'Miniatura dragão', cat:'miniatura', preco:45, emoji:'🐉', desc:'Miniatura colecionável de alta resolução. PLA+.' },
+  { id:6, nome:'Miniatura cavaleiro', cat:'miniatura', preco:40, emoji:'⚔️', desc:'Perfeito para RPG ou decoração. Acabamento detalhado.' },
+  { id:7, nome:'Engrenagem industrial', cat:'peca', preco:55, emoji:'⚙️', desc:'Peça técnica em PETG. Sob medida disponível.', badge:'Personalizado' },
+  { id:8, nome:'Conector personalizado', cat:'peca', preco:30, emoji:'🔧', desc:'Encaixe e conectores sob medida para qualquer uso.' },
+  { id:9, nome:'Vaso geométrico', cat:'decoracao', preco:28, emoji:'🏺', desc:'Design minimalista. Ideal para plantas artificiais.' },
+  { id:10, nome:'Porta-retrato 3D', cat:'decoracao', preco:24, emoji:'🖼️', desc:'Moldura moderna com acabamento premium.' },
+];
+
+let filtroAtivo = 'todos';
+
+function renderProdutos() {
+  const grid = document.getElementById('produtos-grid');
+  const filtrados = filtroAtivo === 'todos' ? PRODUTOS : PRODUTOS.filter(p => p.cat === filtroAtivo);
+  grid.innerHTML = filtrados.map(p => `
+    <div class="produto-card">
+      <div class="produto-img">
+        ${p.badge ? `<span class="produto-badge">${p.badge}</span>` : ''}
+        <span>${p.emoji}</span>
+      </div>
+      <div class="produto-body">
+        <div class="produto-cat">${p.cat}</div>
+        <div class="produto-nome">${p.nome}</div>
+        <div class="produto-desc">${p.desc}</div>
+        <div class="produto-footer">
+          <div class="produto-preco">R$ ${p.preco.toFixed(2).replace('.',',')} <small>/un</small></div>
+          <button class="btn-add-cart" onclick="addCarrinho(${p.id})">+</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function filtrar(cat, btn) {
+  filtroAtivo = cat;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProdutos();
+}
+
+function addCarrinho(id) {
+  const prod = PRODUTOS.find(p => p.id === id);
+  const existing = carrinho.find(i => i.id === id);
+  if (existing) existing.qtd++;
+  else carrinho.push({ ...prod, qtd: 1 });
+  salvarCarrinho();
+  toast('✅ ' + prod.nome + ' adicionado!', 'success');
+}
+
+function salvarCarrinho() {
+  localStorage.setItem('fort3d_cart', JSON.stringify(carrinho));
+  const total = carrinho.reduce((a, i) => a + i.qtd, 0);
+  const countEl = document.getElementById('cart-count');
+  if (total > 0) { countEl.style.display = 'flex'; countEl.textContent = total; }
+  else countEl.style.display = 'none';
+}
+
+function abrirCarrinho() {
+  document.getElementById('cart-overlay').classList.add('open');
+  renderCarrinho();
+}
+function fecharCarrinho(e) {
+  if (!e || e.target === document.getElementById('cart-overlay')) {
+    document.getElementById('cart-overlay').classList.remove('open');
+  }
+}
+
+function renderCarrinho() {
+  const itemsEl = document.getElementById('cart-items');
+  const footerEl = document.getElementById('cart-footer');
+  if (!carrinho.length) {
+    itemsEl.innerHTML = '<div class="cart-empty"><span class="cart-empty-icon">🛒</span>Seu carrinho está vazio.<br><br><small>Adicione produtos do catálogo!</small></div>';
+    footerEl.innerHTML = '';
+    return;
+  }
+  itemsEl.innerHTML = carrinho.map(i => `
+    <div class="cart-item">
+      <div class="cart-item-icon">${i.emoji}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-nome">${i.nome}</div>
+        <div class="cart-item-preco">R$ ${(i.preco * i.qtd).toFixed(2).replace('.',',')}</div>
+      </div>
+      <div class="cart-item-qtd">
+        <button class="qtd-btn" onclick="changeQtd(${i.id},-1)">−</button>
+        <span class="qtd-val">${i.qtd}</span>
+        <button class="qtd-btn" onclick="changeQtd(${i.id},1)">+</button>
+      </div>
+      <button class="cart-remove" onclick="removerItem(${i.id})">🗑</button>
+    </div>`).join('');
+  const subtotal = carrinho.reduce((a, i) => a + i.preco * i.qtd, 0);
+  const desc = cupomAtivo ? subtotal * (CUPONS[cupomAtivo] / 100) : 0;
+  const total = subtotal - desc;
+  footerEl.innerHTML = `
+    <div class="cart-total">
+      <span class="cart-total-label">${cupomAtivo ? `Total (−${CUPONS[cupomAtivo]}% cupom)` : 'Total'}</span>
+      <span class="cart-total-val">R$ ${total.toFixed(2).replace('.',',')}</span>
+    </div>
+    <button class="btn-wpp" onclick="finalizarPedidoWpp()">
+      <span>📱</span> Finalizar pelo WhatsApp
+    </button>`;
+}
+
+function changeQtd(id, delta) {
+  const item = carrinho.find(i => i.id === id);
+  if (!item) return;
+  item.qtd += delta;
+  if (item.qtd <= 0) carrinho = carrinho.filter(i => i.id !== id);
+  salvarCarrinho();
+  renderCarrinho();
+}
+function removerItem(id) {
+  carrinho = carrinho.filter(i => i.id !== id);
+  salvarCarrinho();
+  renderCarrinho();
+}
+
+function finalizarPedidoWpp() {
+  if (!carrinho.length) return;
+  const subtotal = carrinho.reduce((a, i) => a + i.preco * i.qtd, 0);
+  const desc = cupomAtivo ? subtotal * (CUPONS[cupomAtivo] / 100) : 0;
+  const total = subtotal - desc;
+  let msg = '🛒 *Pedido FORT 3D PRINT*\n\n';
+  carrinho.forEach(i => { msg += `• ${i.nome} × ${i.qtd} — R$ ${(i.preco * i.qtd).toFixed(2)}\n`; });
+  if (cupomAtivo) msg += `\n🏷️ Cupom *${cupomAtivo}* (−${CUPONS[cupomAtivo]}%)\n`;
+  msg += `\n💰 *Total: R$ ${total.toFixed(2)}*\n\nPinhais/PR = frete grátis ✅`;
+  window.open('https://wa.me/' + WPP + '?text=' + encodeURIComponent(msg), '_blank');
+}
+
+// SIMULADOR
+function calcular() {
+  const mat = document.getElementById('sim-material');
+  const x = parseFloat(document.getElementById('sim-x').value) || 1;
+  const y = parseFloat(document.getElementById('sim-y').value) || 1;
+  const z = parseFloat(document.getElementById('sim-z').value) || 1;
+  const infill = parseFloat(document.getElementById('sim-infill').value);
+  const qtd = parseInt(document.getElementById('sim-qtd').value) || 1;
+  const precoPorCm3 = parseFloat(mat.options[mat.selectedIndex].dataset.preco);
+  const vol = x * y * z * infill;
+  const tempoH = (vol * 0.3).toFixed(1);
+  const preco = Math.max(12, vol * precoPorCm3 * 10) * qtd;
+  document.getElementById('r-material').textContent = mat.options[mat.selectedIndex].text.split('—')[0].trim();
+  document.getElementById('r-volume').textContent = vol.toFixed(1) + ' cm³ (est.)';
+  document.getElementById('r-tempo').textContent = '~' + tempoH + 'h de impressão';
+  document.getElementById('r-qtd').textContent = qtd + (qtd > 1 ? ' peças' : ' peça');
+  document.getElementById('r-total').textContent = 'R$ ' + preco.toFixed(2).replace('.', ',');
+}
+
+function enviarOrcamentoWpp() {
+  const mat = document.getElementById('sim-material');
+  const x = document.getElementById('sim-x').value;
+  const y = document.getElementById('sim-y').value;
+  const z = document.getElementById('sim-z').value;
+  const infill = document.getElementById('sim-infill').options[document.getElementById('sim-infill').selectedIndex].text;
+  const qtd = document.getElementById('sim-qtd').value;
+  const total = document.getElementById('r-total').textContent;
+  let msg = `📐 *Orçamento FORT 3D PRINT*\n\nMaterial: ${mat.options[mat.selectedIndex].text}\nDimensões: ${x}×${y}×${z}cm\nPreenchimento: ${infill}\nQuantidade: ${qtd}\nEstimativa: ${total}`;
+  if (uploadFile) msg += `\n📎 Arquivo: ${uploadFile}`;
+  msg += '\n\nPoderia confirmar o valor final?';
+  window.open('https://wa.me/' + WPP + '?text=' + encodeURIComponent(msg), '_blank');
+}
+
+function handleUpload(input) {
+  if (input.files[0]) {
+    uploadFile = input.files[0].name;
+    const area = document.getElementById('upload-area');
+    area.innerHTML = `<div style="font-size:32px">✅</div><p><strong>${uploadFile}</strong><br>Arquivo selecionado</p>`;
+    toast('📎 Arquivo pronto para envio!', 'success');
+  }
+}
+
+// FRETE
+function maskCEP(input) {
+  let v = input.value.replace(/\D/g, '');
+  if (v.length > 5) v = v.slice(0,5) + '-' + v.slice(5,8);
+  input.value = v;
+}
+
+async function calcularFrete() {
+  const cep = document.getElementById('cep-input').value.replace(/\D/g, '');
+  const resultEl = document.getElementById('frete-resultado');
+  if (cep.length !== 8) { toast('⚠️ CEP inválido', 'error'); return; }
+  resultEl.style.display = 'none';
+  try {
+    const res = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+    const data = await res.json();
+    if (data.erro) { toast('❌ CEP não encontrado', 'error'); return; }
+    const cidade = data.localidade?.toLowerCase() || '';
+    const uf = data.uf?.toLowerCase() || '';
+    const isPinhais = cidade.includes('pinhais');
+    if (isPinhais) {
+      resultEl.className = 'frete-resultado frete-ok';
+      resultEl.innerHTML = `✅ <strong>Frete GRÁTIS!</strong> Entregamos em mãos em ${data.localidade}/${data.uf}. Prazo: 1–3 dias úteis.`;
+    } else {
+      const valor = uf === 'pr' ? 'R$ 15,00' : uf === 'sp' || uf === 'sc' ? 'R$ 20,00' : 'R$ 28,00';
+      const prazo = uf === 'pr' ? '3–5 dias úteis' : uf === 'sp' || uf === 'sc' ? '5–7 dias úteis' : '7–10 dias úteis';
+      resultEl.className = 'frete-resultado frete-normal';
+      resultEl.innerHTML = `🚚 <strong>${data.localidade}/${data.uf}</strong> — Frete estimado: <strong>${valor}</strong> · Prazo: ${prazo} (via Correios PAC)`;
+    }
+    resultEl.style.display = 'block';
+  } catch { toast('Erro ao consultar CEP', 'error'); }
+}
+
+// CUPOM
+function aplicarCupom() {
+  const cod = document.getElementById('c-cupom').value.trim().toUpperCase();
+  const fb = document.getElementById('cupom-feedback');
+  if (CUPONS[cod] !== undefined) {
+    cupomAtivo = cod;
+    fb.className = 'cupom-feedback cupom-ok';
+    fb.textContent = cod === 'FRETE' ? '✅ Cupom aplicado: frete grátis!' : `✅ Cupom aplicado: ${CUPONS[cod]}% de desconto!`;
+    toast('🏷️ Cupom ' + cod + ' aplicado!', 'success');
+  } else {
+    fb.className = 'cupom-feedback cupom-err';
+    fb.textContent = '❌ Cupom inválido ou expirado.';
+  }
+}
+
+// CONTATO
+function enviarContato() {
+  const nome = document.getElementById('c-nome').value.trim();
+  const assunto = document.getElementById('c-assunto').value;
+  const msg = document.getElementById('c-msg').value.trim();
+  if (!nome) { toast('⚠️ Informe seu nome', 'error'); return; }
+  let texto = `Olá! Meu nome é *${nome}*.\n\n📋 Assunto: ${assunto}\n\n${msg || 'Gostaria de mais informações.'}`;
+  if (cupomAtivo) texto += `\n\n🏷️ Cupom: ${cupomAtivo}`;
+  window.open('https://wa.me/' + WPP + '?text=' + encodeURIComponent(texto), '_blank');
+}
+
+// LOGIN
+function abrirLogin() { document.getElementById('login-overlay').classList.add('open'); }
+function fecharLogin(e) {
+  if (!e || e.target === document.getElementById('login-overlay')) {
+    document.getElementById('login-overlay').classList.remove('open');
+  }
+}
+function switchTab(tab, btn) {
+  document.querySelectorAll('.login-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function fazerLogin() {
+  const tel = document.getElementById('l-tel').value.trim();
+  const nome = document.getElementById('l-nome').value.trim();
+  if (!tel || !nome) { toast('⚠️ Preencha nome e telefone', 'error'); return; }
+  const msg = `Olá! Quero acessar minha conta na FORT 3D PRINT.\n\nNome: *${nome}*\nTelefone: ${tel}`;
+  window.open('https://wa.me/' + WPP + '?text=' + encodeURIComponent(msg), '_blank');
+  fecharLogin();
+}
+
+// TOAST
+function toast(msg, tipo = '') {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'toast ' + tipo + ' show';
+  setTimeout(() => el.classList.remove('show'), 2800);
+}
+
+// MENU MOBILE
+function toggleMenu() {
+  document.getElementById('nav-mobile').classList.toggle('open');
+}
+
+// FADE IN
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// DRAG UPLOAD
+const uploadArea = document.getElementById('upload-area');
+uploadArea.addEventListener('dragover', e => { e.preventDefault(); uploadArea.classList.add('drag'); });
+uploadArea.addEventListener('dragleave', () => uploadArea.classList.remove('drag'));
+uploadArea.addEventListener('drop', e => {
+  e.preventDefault(); uploadArea.classList.remove('drag');
+  const file = e.dataTransfer.files[0];
+  if (file) { uploadFile = file.name; uploadArea.innerHTML = `<div style="font-size:32px">✅</div><p><strong>${file.name}</strong><br>Arquivo pronto</p>`; }
+});
+
+// INIT
+renderProdutos();
+calcular();
+salvarCarrinho();
+</script>
+</body>
+</html>
